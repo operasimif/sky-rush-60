@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Sky Rush 60 — 60-Second Booth Mini Game</title>
+<meta name="description" content="Sky Rush 60 is a 60-second reflex mini game built for event booths: tap the sky orbs, chain combos, dodge the glitches.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" aria-label="Sky Rush 60 game canvas"></canvas>
+
+  <section id="hud" hidden>
+    <div class="hud-box"><span class="hud-label">SCORE</span><span id="hud-score">0</span></div>
+    <div class="hud-box hud-time"><span class="hud-label">TIME</span><span id="hud-time">60.0</span></div>
+    <div class="hud-box"><span class="hud-label">COMBO</span><span id="hud-combo">×1</span></div>
+  </section>
+  <div id="timebar-wrap" hidden><div id="timebar"></div></div>
+  <button id="mute" type="button" aria-label="Toggle sound">SOUND ON</button>
+
+  <section id="screen-start" class="screen">
+    <p class="kicker">60-SECOND BOOTH CHALLENGE</p>
+    <h1>SKY RUSH <span>60</span></h1>
+    <p class="tagline">How fast are your hands? One minute. One screen.<br>No tutorial needed — just tap.</p>
+    <ul class="howto">
+      <li><i class="dot dot-sky"></i><div><strong>Tap sky orbs</strong><small>+10 points. Chain hits to raise your combo up to ×5.</small></div></li>
+      <li><i class="dot dot-gold"></i><div><strong>Catch gold orbs</strong><small>+50 points and +2 seconds. They vanish fast.</small></div></li>
+      <li><i class="dot dot-glitch"></i><div><strong>Dodge glitches</strong><small>Red glitches break your combo and cost 25 points.</small></div></li>
+    </ul>
+    <button id="btn-start" class="big-btn" type="button">START — 60 SECONDS</button>
+    <p class="best" id="best-start"></p>
+    <p class="fine">Mouse, touch, or stylus. Works offline. Every 15 seconds the sky gets faster.</p>
+  </section>
+
+  <section id="screen-count" class="screen screen-clear" hidden>
+    <div id="count-num">3</div>
+    <p>Get ready…</p>
+  </section>
+
+  <section id="screen-end" class="screen" hidden>
+    <p class="kicker">TIME UP</p>
+    <h2 id="end-rank">SKY ROOKIE</h2>
+    <div id="end-score">0</div>
+    <div class="stats">
+      <div><span id="stat-hits">0</span><small>Orbs hit</small></div>
+      <div><span id="stat-acc">0%</span><small>Accuracy</small></div>
+      <div><span id="stat-combo">×1</span><small>Best combo</small></div>
+      <div><span id="stat-gold">0</span><small>Gold caught</small></div>
+    </div>
+    <p class="best" id="best-end"></p>
+    <button id="btn-again" class="big-btn" type="button">PLAY AGAIN</button>
+    <button id="btn-share" class="ghost-btn" type="button">COPY MY SCORE</button>
+  </section>
+
+  <section id="screen-pause" class="screen screen-clear" hidden>
+    <h2>PAUSED</h2>
+    <p>The clock is stopped.</p>
+    <button id="btn-resume" class="big-btn" type="button">RESUME</button>
+  </section>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
